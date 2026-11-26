@@ -20,7 +20,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:24px}
+html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 a{color:var(--gold)}
 a:hover{color:var(--gold-hover)}
@@ -45,7 +45,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,56px);lin
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-block:40px 80px}
 @media (min-width:1080px){.layout{grid-template-columns:200px minmax(0,1fr)}}
 nav.toc{display:none}
-@media (min-width:1080px){nav.toc{display:block;position:sticky;top:24px;align-self:start}}
+@media (min-width:1080px){nav.toc{display:block;position:sticky;top:80px;align-self:start}}
 nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line)}
 nav.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;font-size:14px}
 nav.toc a:hover{color:var(--fg)}
@@ -111,8 +111,19 @@ td code{white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="assets/css/site-nav.css">
 </head>
 <body>
+<nav class="sitenav" aria-label="Site">
+  <div class="in">
+    <a class="brand" href="./">Doyles <span>· Know your cut</span></a>
+    <ul>
+      <li><a class="link" href="./">Component</a></li>
+      <li><a class="link" href="dev" aria-current="page"><span class="long">Developer </span>handoff</a></li>
+      <li><a class="link" href="https://github.com/Kievkreis/Doyles-Cut" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</nav>
 <header class="top">
   <div class="wrap">
     <p class="eyebrow">Doyles Meats · Developer handoff</p>
@@ -120,8 +131,8 @@ td code{white-space:nowrap}
     <p class="lede">The interactive cut guide from the Doyles Figma file: four animals, every cut, the product card and its states, at mobile, tablet and desktop. Plain HTML, CSS and JavaScript with no build step. Copy the files below or download everything in one zip.</p>
     <div class="actions">
       <a class="btn" href="downloads/doyles-cut-handoff.zip" download>Download everything (.zip)</a>
-      <a class="btn ghost" href="./" target="_blank" rel="noopener">Open live component</a>
-      <a class="btn ghost" href="https://github.com/Kievkreis/doyles-cut" target="_blank" rel="noopener">GitHub repository</a>
+      <a class="btn ghost" href="./">Open live component</a>
+      <a class="btn ghost" href="https://github.com/Kievkreis/Doyles-Cut" target="_blank" rel="noopener">GitHub repository</a>
     </div>
     <div class="meta">
       <span>Figma file <b>Doyle-meet</b></span>
@@ -169,6 +180,7 @@ td code{white-space:nowrap}
 <b>assets/img/charts/</b>*.webp         4 cut charts, 1638 × 1021 (2× of 819 × 510)
 <b>assets/img/products/</b>*.webp       19 product photos, transparent, max 640 × 400
 <b>assets/source/</b>                   original PNG exports (charts @2x, products full size)
+<b>assets/css/site-nav.css</b>         demo-site navigation only (not needed in the shop)
 <b>dev.html</b>                         this page</div>
     </section>
 
