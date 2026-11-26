@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cut Guide Handoff</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: developer handoff for the Doyles "Know your cut" component. Left rail of sections, wide reading column, code panes scroll in place. */
+:root{
+  --bg:#17191c; --panel:#1f2226; --surface:#24282d; --line:#3a3e43; --line-strong:#645e55;
+  --fg:#f4f0e8; --muted:#b9b4ab; --gold:#c8a56c; --gold-hover:#dbbe8a; --ink:#121416;
+  --warn:#e0a458; --warn-bg:rgba(224,164,88,.12); --ok:#8fbf8f;
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --body:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+a:hover{color:var(--gold-hover)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+code,kbd{font-family:var(--mono);font-size:.88em;background:var(--surface);border:1px solid var(--line);padding:1px 5px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:900px){.wrap{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}}
+
+header.top{border-bottom:1px solid var(--line);padding-block:40px 32px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 12px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.lede{color:var(--muted);max-width:70ch;margin:0 0 24px;font-size:17px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:1px solid var(--gold);background:var(--gold);color:var(--ink);font:600 14px/1 var(--body);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--gold-hover);border-color:var(--gold-hover);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn.ghost:hover{background:rgba(200,165,108,.1);color:var(--gold-hover)}
+.btn.small{height:32px;padding:0 12px;font-size:13px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px;font-size:13px;color:var(--muted)}
+.meta b{color:var(--fg);font-weight:600}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-block:40px 80px}
+@media (min-width:1080px){.layout{grid-template-columns:200px minmax(0,1fr)}}
+nav.toc{display:none}
+@media (min-width:1080px){nav.toc{display:block;position:sticky;top:24px;align-self:start}}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line)}
+nav.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;font-size:14px}
+nav.toc a:hover{color:var(--fg)}
+nav.toc a.on{color:var(--gold);border-left-color:var(--gold)}
+
+main{min-width:0;display:flex;flex-direction:column;gap:64px}
+section h2{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px}
+section > p.sub{color:var(--muted);margin:0 0 24px;max-width:72ch}
+h3{font-size:16px;font-weight:600;margin:28px 0 12px}
+
+.steps{counter-reset:s;display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line-strong);color:var(--gold);font:600 13px/1 var(--mono)}
+.tree{font:13px/1.7 var(--mono);background:var(--panel);border:1px solid var(--line);padding:16px 20px;overflow-x:auto;white-space:pre;color:var(--muted)}
+.tree b{color:var(--fg);font-weight:500}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.sw{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:10px;background:var(--panel);cursor:pointer;text-align:left;color:inherit;font:inherit}
+.sw:hover{border-color:var(--line-strong)}
+.sw i{width:40px;height:40px;flex:none;border:1px solid rgba(255,255,255,.12)}
+.sw span{display:flex;flex-direction:column;min-width:0}
+.sw b{font:500 13px/1.3 var(--mono)}
+.sw small{color:var(--muted);font-size:12px}
+
+.code{border:1px solid var(--line);background:var(--panel)}
+.code .bar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px}
+.code .files{display:flex;flex-wrap:wrap;gap:4px}
+.code .files button{appearance:none;background:transparent;border:1px solid transparent;color:var(--muted);font:500 13px/1 var(--mono);padding:9px 12px;cursor:pointer}
+.code .files button:hover{color:var(--fg)}
+.code .files button[aria-selected="true"]{color:var(--gold);border-color:var(--line-strong);background:var(--surface)}
+.code .tools{display:flex;gap:8px;align-items:center}
+.code .info{font-size:12px;color:var(--muted);padding:8px 14px;border-bottom:1px solid var(--line)}
+.code pre{margin:0;max-height:560px;overflow:auto;padding:16px 18px;font:13px/1.65 var(--mono);color:#e6e1d8;tab-size:2}
+.tok-c{color:#7f8a7f}.tok-s{color:#d7b98a}.tok-k{color:#9fb7d9}.tok-n{color:#d99a8a}
+
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.asset{border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
+.asset .pv{aspect-ratio:16/10;display:grid;place-items:center;background:var(--surface);padding:12px;border-bottom:1px solid var(--line)}
+.asset .pv img{max-width:100%;max-height:100%;object-fit:contain}
+.asset.chart .pv{background:#17191c;padding:4px}
+.asset .body{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.asset .name{font:500 13px/1.4 var(--mono);word-break:break-all}
+.asset .dims{font-size:12px;color:var(--muted)}
+.asset .links{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.flag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;align-self:flex-start}
+.flag.ai{color:var(--warn);background:var(--warn-bg);border:1px solid rgba(224,164,88,.4)}
+.flag.ok{color:var(--ok);border:1px solid rgba(143,191,143,.35)}
+
+.notes{display:grid;gap:12px}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);background:var(--panel);padding:14px 16px}
+.note b{display:block;margin-bottom:4px}
+.note p{margin:0;color:var(--muted)}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--fg);color:var(--ink);font-weight:600;font-size:14px;padding:10px 16px;transition:opacity .15s ease-out,transform .15s ease-out;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Doyles Meats · Developer handoff</p>
+    <h1>Know your cut</h1>
+    <p class="lede">The interactive cut guide from the Doyles Figma file: four animals, every cut, the product card and its states, at mobile, tablet and desktop. Plain HTML, CSS and JavaScript with no build step. Copy the files below or download everything in one zip.</p>
+    <div class="actions">
+      <a class="btn" href="downloads/doyles-cut-handoff.zip" download>Download everything (.zip)</a>
+      <a class="btn ghost" href="./" target="_blank" rel="noopener">Open live component</a>
+      <a class="btn ghost" href="https://github.com/Kievkreis/doyles-cut" target="_blank" rel="noopener">GitHub repository</a>
+    </div>
+    <div class="meta">
+      <span>Figma file <b>Doyle-meet</b></span>
+      <span>Frames <b>Doyles / Know your cut / Beef · Pork · Lamb · Chicken guide</b>, <b>M / 09</b>, <b>T / 09</b></span>
+      <span>Updated <b>26 Nov 2026</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li><a href="#start">Get started</a></li>
+      <li><a href="#files">Files</a></li>
+      <li><a href="#layout">Breakpoints</a></li>
+      <li><a href="#tokens">Tokens</a></li>
+      <li><a href="#states">Behaviour and states</a></li>
+      <li><a href="#data">Data model</a></li>
+      <li><a href="#code">Code</a></li>
+      <li><a href="#assets">Assets</a></li>
+      <li><a href="#open">Open items</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="start">
+      <h2>Get started</h2>
+      <p class="sub">The component runs as-is from any static host. To drop it into the site:</p>
+      <ol class="steps">
+        <li><span>Add the Google Fonts link (Bricolage Grotesque 600/800, Open Sans 400/600/700) to the page head. It is the first block in <code>index.html</code>.</span></li>
+        <li><span>Copy <code>assets/css/cut-guide.css</code>, <code>assets/js/cut-data.js</code>, <code>assets/js/cut-guide.js</code> and the <code>assets/img/</code> folder.</span></li>
+        <li><span>Paste the markup from <code>index.html</code> (the <code>.guide</code> block). Delete the <code>.review</code> bar: it only exists for design review.</span></li>
+        <li><span>Load <code>cut-data.js</code> before <code>cut-guide.js</code>, at the end of the body. The script reads <code>window.ANIMALS</code> and renders into the element ids used in the markup.</span></li>
+        <li><span>Replace the placeholder prices and product data in <code>cut-data.js</code> with the shop's product feed, and wire <b>Add to Basket</b> to the basket API (see the <code>buyBtn</code> handler in <code>cut-guide.js</code>).</span></li>
+      </ol>
+    </section>
+
+    <section id="files">
+      <h2>Files</h2>
+      <p class="sub">Everything the component needs. Source PNGs are the full-size exports from Figma, in case you want to generate other sizes or formats.</p>
+      <div class="tree"><b>index.html</b>                       markup, font link, script tags
+<b>assets/css/cut-guide.css</b>         all styles, mobile first, tokens on :root
+<b>assets/js/cut-data.js</b>            content: animals, cuts, hit-area paths, products
+<b>assets/js/cut-guide.js</b>           behaviour: tabs, cut selection, card, states
+<b>assets/img/charts/</b>*.webp         4 cut charts, 1638 × 1021 (2× of 819 × 510)
+<b>assets/img/products/</b>*.webp       19 product photos, transparent, max 640 × 400
+<b>assets/source/</b>                   original PNG exports (charts @2x, products full size)
+<b>dev.html</b>                         this page</div>
+    </section>
+
+    <section id="layout">
+      <h2>Breakpoints</h2>
+      <p class="sub">Mobile first. Each range matches a Figma frame; values between frames scale fluidly.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Range</th><th>Figma frame</th><th>Gutter</th><th>Layout</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0–767 px</td><td>Doyles / M / 09 · 375</td><td class="num">16</td><td>Stacked: chart, cut buttons, selected cut, product card (full width)</td><td>H1 40/48 SemiBold · intro 16/24</td></tr>
+          <tr><td class="num">768–1199 px</td><td>Doyles / T / 09 · 768</td><td class="num">32</td><td>Two columns 400 : 280 (fluid), gap 24. Cut buttons under the chart</td><td>H1 40/48 SemiBold · intro 16/24</td></tr>
+          <tr><td class="num">1200 px +</td><td>Know your cut / guides · 1440</td><td class="num">64</td><td>Two columns 866 : 422, gap 24, content max 1312. No cut buttons: the chart is the selector</td><td>H1 72/76 ExtraBold, −2% · intro 20/32</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Spacing used</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Element</th><th>Mobile / tablet</th><th>Desktop</th></tr></thead>
+        <tbody>
+          <tr><td>Section padding (top / bottom)</td><td class="num">24 / 40</td><td class="num">32 / 72</td></tr>
+          <tr><td>Stack gap (breadcrumb, title, tabs, map)</td><td class="num">24</td><td class="num">24</td></tr>
+          <tr><td>Tabs gap</td><td class="num">24</td><td class="num">48</td></tr>
+          <tr><td>Card photo area</td><td class="num">184 high, padding 8 / 56 / 0</td><td class="num">256 high, padding 40 / 56</td></tr>
+          <tr><td>Card details</td><td class="num">padding 8 / 16 / 16, gap 12</td><td class="num">padding 8 / 24 / 24, gap 20</td></tr>
+          <tr><td>Cut buttons</td><td class="num">44 high, padding 0 16, gap 8</td><td>hidden</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="tokens">
+      <h2>Tokens</h2>
+      <p class="sub">Defined once on <code>:root</code> in <code>cut-guide.css</code>. Click a swatch to copy its value.</p>
+      <div class="swatches" id="swatches"></div>
+      <h3>Type</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Role</th><th>Font</th><th>Size / line</th><th>Colour</th></tr></thead>
+        <tbody>
+          <tr><td>Page title</td><td>Bricolage Grotesque 800 (desktop), 600 (mobile, tablet)</td><td class="num">72/76 · 40/48</td><td><code>--fg</code></td></tr>
+          <tr><td>Intro</td><td>Open Sans 400</td><td class="num">20/32 · 16/24</td><td><code>--muted</code></td></tr>
+          <tr><td>Tab</td><td>Open Sans 400, active 600</td><td class="num">20/32, active 20/28 + 2 px underline</td><td><code>--muted</code>, active <code>--gold</code></td></tr>
+          <tr><td>Selected cut name</td><td>Bricolage Grotesque 600</td><td class="num">28/36 · 22/28</td><td><code>--fg</code></td></tr>
+          <tr><td>Cut index “02 / 06”</td><td>Open Sans 600</td><td class="num">13/20</td><td><code>--gold</code></td></tr>
+          <tr><td>Label (At the counter)</td><td>Open Sans 400</td><td class="num">14/20</td><td><code>--muted</code></td></tr>
+          <tr><td>Value</td><td>Open Sans 400</td><td class="num">16/24</td><td><code>--fg</code></td></tr>
+          <tr><td>Product name</td><td>Open Sans 600</td><td class="num">22/28</td><td><code>--fg</code></td></tr>
+          <tr><td>Price</td><td>Open Sans 700, tabular figures</td><td class="num">20/28</td><td><code>--fg</code></td></tr>
+          <tr><td>Button</td><td>Open Sans 600</td><td class="num">16/24, 52 high</td><td><code>--ink</code> on <code>--gold</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="states">
+      <h2>Behaviour and states</h2>
+      <p class="sub">Matches the Figma prototype: entering a cut's hit area switches the variant with a 150 ms ease-out dissolve.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Element</th><th>Trigger</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Cut on chart</td><td>Mouse enter, click, tap, keyboard focus, Enter / Space</td><td>Cut becomes selected: other cuts dim (<code>#17191c</code> at 60%), selected-cut text and product card update</td></tr>
+          <tr><td>Cut button (mobile, tablet)</td><td>Tap / click</td><td>Same as above. Selected: gold border and text, SemiBold</td></tr>
+          <tr><td>Animal tab</td><td>Click, ← / → keys</td><td>Switches animal, title, intro, breadcrumb. Selects that animal's default cut. Updates <code>#beef</code>, <code>#pork</code>, <code>#lamb</code>, <code>#poultry</code> (old <code>#chicken</code> still works)</td></tr>
+          <tr><td>Product card</td><td>Hover</td><td>Background <code>#2c3137</code>, border <code>#645e55</code>, button <code>#dbbe8a</code></td></tr>
+          <tr><td>Pack size (poultry)</td><td>Click</td><td>500 g / 1 kg / 2 kg. Selected chip filled gold; price = price per kg × pack size</td></tr>
+          <tr><td>Add to Basket</td><td>Click</td><td>Pressed <code>#b8955c</code>. Shows “Added to basket” for 1.4 s (demo only, not in Figma)</td></tr>
+          <tr><td>Out of stock</td><td><code>state.oos = true</code></td><td>Photo at 40%, “Out of stock” in place of the price, outline button “Subscribe for updates”</td></tr>
+          <tr><td>Reduced motion</td><td><code>prefers-reduced-motion</code></td><td>All transitions and fades are switched off</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Default cut per animal</h3>
+      <p>Beef: Fore rib · Pork: Loin · Lamb: Rack · Poultry: Breast (set by <code>start</code> in <code>cut-data.js</code>).</p>
+    </section>
+
+    <section id="data">
+      <h2>Data model</h2>
+      <p class="sub">One object per animal in <code>window.ANIMALS</code>. Hit areas were copied from the Figma “Hover region” vectors, so they line up with the chart exactly.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Field</th><th>Example</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>label</code>, <code>title</code>, <code>sub</code></td><td>"Beef"</td><td>Tab text, page heading, intro line</td></tr>
+          <tr><td><code>img</code>, <code>chart</code></td><td>{x:14, y:24}</td><td>Chart image and its position inside the 866 × 556 SVG plate</td></tr>
+          <tr><td><code>dim</code></td><td>{x:10, y:20}</td><td>Position of the 827 × 518 dim layer (the selected cut is cut out of it with a mask)</td></tr>
+          <tr><td><code>start</code></td><td>"Fore rib"</td><td>Cut selected when the tab opens</td></tr>
+          <tr><td><code>cuts[].n</code></td><td>"Chuck"</td><td>Cut name; also the accessible name of the hit area</td></tr>
+          <tr><td><code>cuts[].x</code>, <code>y</code>, <code>d</code></td><td>68, 40, "M 41 5 L …"</td><td>Hit-area offset and SVG path (relative to the offset)</td></tr>
+          <tr><td><code>cuts[].counter</code>, <code>kitchen</code></td><td>"Neck and shoulder"</td><td>The two guidance lines</td></tr>
+          <tr><td><code>cuts[].p.type</code></td><td>"fixed" · "variable" · "selector"</td><td>Card variant: Fixed pack, Variable weight (Est. price), Pack selector</td></tr>
+          <tr><td><code>cuts[].p.price</code>, <code>kg</code></td><td>20, 40</td><td>Pack price and price per kg in euro. Placeholders from the design</td></tr>
+          <tr><td><code>cuts[].p.img</code></td><td>"beef-chuck"</td><td>File name in <code>assets/img/products/</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="code">
+      <h2>Code</h2>
+      <p class="sub">Loaded live from the deployed files, so it is always the current version.</p>
+      <div class="code">
+        <div class="bar">
+          <div class="files" role="tablist" aria-label="Files" id="fileTabs"></div>
+          <div class="tools">
+            <button class="btn small" type="button" id="copyBtn">Copy</button>
+            <a class="btn small ghost" id="dlBtn" href="#" download>Download</a>
+          </div>
+        </div>
+        <div class="info" id="fileInfo"></div>
+        <pre id="codeView" tabindex="0" aria-label="File contents"><code>Loading…</code></pre>
+      </div>
+    </section>
+
+    <section id="assets">
+      <h2>Assets</h2>
+      <p class="sub">WebP files are what the page uses. PNG files are the original exports. Items marked <span class="flag ai">AI placeholder</span> are generated images and must be replaced with real photography before launch.</p>
+      <h3>Cut charts</h3>
+      <div class="assets" id="charts"></div>
+      <h3>Product photos</h3>
+      <div class="assets" id="products"></div>
+    </section>
+
+    <section id="open">
+      <h2>Open items</h2>
+      <div class="notes">
+        <div class="note"><b>Prices and product data are placeholders</b><p>Taken from the design. Connect to the product feed / ERP; poultry pack prices are price per kg × pack size.</p></div>
+        <div class="note"><b>Eight product photos are AI-generated</b><p>Beef chuck, rump (also used for Ribeye on Fore rib), shin, and lamb shoulder, loin chops, leg, breast, shanks. Replace with client photography.</p></div>
+        <div class="note"><b>Fore rib shows the rump photo</b><p>Same as in Figma. Swap in a ribeye photo when the client supplies one.</p></div>
+        <div class="note"><b>Hover label in Figma</b><p>The Figma hover variant of the card says “Shop all meat” on the button. We kept “Add to Basket”; confirm with design.</p></div>
+        <div class="note"><b>“Added to basket” feedback is not in Figma</b><p>A short confirmation was added for the demo. Replace with the site's real basket feedback.</p></div>
+        <div class="note" style="border-left-color:var(--ok)"><b>Fixed: lamb Shank hit area</b><p>The Figma hover region cut through the SHANK label, so only the lower legs lit up. Redrawn from the chart outline here and in the Figma Cut map / Lamb component.</p></div>
+        <div class="note"><b>Charts are raster</b><p>Exported at 2× from Figma. If sharper scaling is needed later, ask design for SVG versions of the four charts.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const ASSETS = [{"kind": "charts", "name": "beef", "web": "assets/img/charts/beef.webp", "webSize": 59142, "webDim": [1638, 1021], "src": "assets/source/charts/beef@2x.png", "srcSize": 294089, "srcDim": [1638, 1021]}, {"kind": "charts", "name": "lamb", "web": "assets/img/charts/lamb.webp", "webSize": 50168, "webDim": [1638, 1021], "src": "assets/source/charts/lamb@2x.png", "srcSize": 258737, "srcDim": [1638, 1021]}, {"kind": "charts", "name": "pork", "web": "assets/img/charts/pork.webp", "webSize": 41770, "webDim": [1638, 1021], "src": "assets/source/charts/pork@2x.png", "srcSize": 267789, "srcDim": [1638, 1021]}, {"kind": "charts", "name": "poultry", "web": "assets/img/charts/poultry.webp", "webSize": 42412, "webDim": [1638, 1021], "src": "assets/source/charts/poultry@2x.png", "srcSize": 255150, "srcDim": [1638, 1021]}, {"kind": "products", "name": "beef-brisket", "web": "assets/img/products/beef-brisket.webp", "webSize": 54828, "webDim": [607, 400], "src": "assets/source/products/beef-brisket.png", "srcSize": 1822513, "srcDim": [1400, 923]}, {"kind": "products", "name": "beef-chuck", "web": "assets/img/products/beef-chuck.webp", "webSize": 54036, "webDim": [531, 400], "src": "assets/source/products/beef-chuck.png", "srcSize": 1546361, "srcDim": [1200, 904]}, {"kind": "products", "name": "beef-fillet", "web": "assets/img/products/beef-fillet.webp", "webSize": 43570, "webDim": [497, 400], "src": "assets/source/products/beef-fillet.png", "srcSize": 2347661, "srcDim": [1400, 1126]}, {"kind": "products", "name": "beef-rump", "web": "assets/img/products/beef-rump.webp", "webSize": 49410, "webDim": [565, 400], "src": "assets/source/products/beef-rump.png", "srcSize": 1388026, "srcDim": [1200, 850]}, {"kind": "products", "name": "beef-shin", "web": "assets/img/products/beef-shin.webp", "webSize": 45820, "webDim": [455, 400], "src": "assets/source/products/beef-shin.png", "srcSize": 1749644, "srcDim": [1200, 1056]}, {"kind": "products", "name": "lamb-breast", "web": "assets/img/products/lamb-breast.webp", "webSize": 35454, "webDim": [640, 399], "src": "assets/source/products/lamb-breast.png", "srcSize": 936385, "srcDim": [1200, 749]}, {"kind": "products", "name": "lamb-cutlets", "web": "assets/img/products/lamb-cutlets.webp", "webSize": 44416, "webDim": [605, 400], "src": "assets/source/products/lamb-cutlets.png", "srcSize": 1860801, "srcDim": [1385, 915]}, {"kind": "products", "name": "lamb-leg", "web": "assets/img/products/lamb-leg.webp", "webSize": 30550, "webDim": [507, 400], "src": "assets/source/products/lamb-leg.png", "srcSize": 1108593, "srcDim": [1200, 946]}, {"kind": "products", "name": "lamb-loin-chops", "web": "assets/img/products/lamb-loin-chops.webp", "webSize": 44478, "webDim": [546, 400], "src": "assets/source/products/lamb-loin-chops.png", "srcSize": 1213999, "srcDim": [1200, 879]}, {"kind": "products", "name": "lamb-shanks", "web": "assets/img/products/lamb-shanks.webp", "webSize": 34020, "webDim": [482, 400], "src": "assets/source/products/lamb-shanks.png", "srcSize": 1195497, "srcDim": [1200, 995]}, {"kind": "products", "name": "lamb-shoulder", "web": "assets/img/products/lamb-shoulder.webp", "webSize": 38724, "webDim": [521, 400], "src": "assets/source/products/lamb-shoulder.png", "srcSize": 1295472, "srcDim": [1200, 922]}, {"kind": "products", "name": "pork-belly", "web": "assets/img/products/pork-belly.webp", "webSize": 26518, "webDim": [640, 264], "src": "assets/source/products/pork-belly.png", "srcSize": 1009858, "srcDim": [1400, 578]}, {"kind": "products", "name": "pork-leg", "web": "assets/img/products/pork-leg.webp", "webSize": 30812, "webDim": [476, 400], "src": "assets/source/products/pork-leg.png", "srcSize": 2120877, "srcDim": [1400, 1176]}, {"kind": "products", "name": "pork-loin", "web": "assets/img/products/pork-loin.webp", "webSize": 36688, "webDim": [631, 400], "src": "assets/source/products/pork-loin.png", "srcSize": 1496548, "srcDim": [1400, 888]}, {"kind": "products", "name": "pork-shoulder", "web": "assets/img/products/pork-shoulder.webp", "webSize": 40242, "webDim": [436, 400], "src": "assets/source/products/pork-shoulder.png", "srcSize": 2677265, "srcDim": [1400, 1284]}, {"kind": "products", "name": "poultry-chicken-drumsticks", "web": "assets/img/products/poultry-chicken-drumsticks.webp", "webSize": 20618, "webDim": [520, 400], "src": "assets/source/products/poultry-chicken-drumsticks.png", "srcSize": 1157005, "srcDim": [1400, 1076]}, {"kind": "products", "name": "poultry-chicken-fillets", "web": "assets/img/products/poultry-chicken-fillets.webp", "webSize": 17832, "webDim": [640, 347], "src": "assets/source/products/poultry-chicken-fillets.png", "srcSize": 1070016, "srcDim": [1400, 759]}, {"kind": "products", "name": "poultry-chicken-thighs", "web": "assets/img/products/poultry-chicken-thighs.webp", "webSize": 22224, "webDim": [477, 400], "src": "assets/source/products/poultry-chicken-thighs.png", "srcSize": 1804817, "srcDim": [1400, 1175]}, {"kind": "products", "name": "poultry-chicken-wings", "web": "assets/img/products/poultry-chicken-wings.webp", "webSize": 24428, "webDim": [552, 400], "src": "assets/source/products/poultry-chicken-wings.png", "srcSize": 1397615, "srcDim": [1400, 1014]}];
+const AI = new Set(["beef-chuck","beef-rump","beef-shin","lamb-shoulder","lamb-loin-chops","lamb-leg","lamb-breast","lamb-shanks"]);
+const FILES = [
+  {path:"index.html", note:"Markup, font link and script tags. Remove the .review block before shipping."},
+  {path:"assets/css/cut-guide.css", note:"All styles. Mobile first; tablet from 768 px, desktop from 1200 px."},
+  {path:"assets/js/cut-data.js", note:"Content and hit-area paths. Exposes window.ANIMALS."},
+  {path:"assets/js/cut-guide.js", note:"Behaviour. No dependencies; runs after cut-data.js."}
+];
+const TOKENS = [
+  ["--bg","#17191c","Page background, dim layer"],["--surface","#24282d","Card"],["--surface-hover","#2c3137","Card hover"],
+  ["--line","#3a3e43","Card border"],["--line-strong","#645e55","Hover border, chips"],["--fg","#f4f0e8","Primary text"],
+  ["--muted","#b9b4ab","Secondary text"],["--gold","#c8a56c","Accent, button"],["--gold-hover","#dbbe8a","Button hover"],
+  ["--gold-press","#b8955c","Button pressed"],["--ink","#121416","Text on gold"]
+];
+
+const toast = document.getElementById("toast");
+let tt; function say(t){ toast.textContent=t; toast.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>toast.classList.remove("on"),1600); }
+async function copy(text,label){
+  try{ await navigator.clipboard.writeText(text); say(label+" copied"); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); say(label+" copied");}catch(_){say("Select the text and copy it manually");} ta.remove(); }
+}
+
+/* Tokens */
+const sw=document.getElementById("swatches");
+TOKENS.forEach(([n,v,u])=>{ const b=document.createElement("button"); b.type="button"; b.className="sw";
+  b.innerHTML=`<i style="background:${v}"></i><span><b>${n}</b><small>${v} · ${u}</small></span>`;
+  b.addEventListener("click",()=>copy(v,n)); sw.appendChild(b); });
+
+/* Assets */
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+" MB":Math.round(n/1024)+" KB";
+function card(a){
+  const d=document.createElement("article"); d.className="asset"+(a.kind==="charts"?" chart":"");
+  const flag = a.kind==="products" ? (AI.has(a.name)?'<span class="flag ai">AI placeholder</span>':'<span class="flag ok">Client photo</span>') : '';
+  d.innerHTML=`<div class="pv"><img src="${a.web}" alt="${a.name}" loading="lazy"></div>
+    <div class="body"><span class="name">${a.name}</span>${flag}
+    <span class="dims">WebP ${a.webDim[0]}×${a.webDim[1]} · ${kb(a.webSize)}<br>PNG ${a.srcDim[0]}×${a.srcDim[1]} · ${kb(a.srcSize)}</span>
+    <span class="links"><a class="btn small" href="${a.web}" download>WebP</a><a class="btn small ghost" href="${a.src}" download>PNG</a></span></div>`;
+  return d;
+}
+ASSETS.forEach(a=>document.getElementById(a.kind).appendChild(card(a)));
+
+/* Code viewer */
+const view=document.getElementById("codeView"), info=document.getElementById("fileInfo"), tabs=document.getElementById("fileTabs"), dl=document.getElementById("dlBtn");
+const cache={}; let current=null;
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function highlight(src,path){
+  let h=esc(src);
+  if(/\.(js)$/.test(path)){
+    h=h.replace(/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(const|let|function|return|if|else|for|new|window|document|true|false|null)\b/g,
+      (m,c,s,k)=>c?`<span class="tok-c">${c}</span>`:s?`<span class="tok-s">${s}</span>`:`<span class="tok-k">${k}</span>`);
+  } else if(/\.css$/.test(path)){
+    h=h.replace(/(\/\*[\s\S]*?\*\/)|(--[\w-]+)|(#[0-9a-fA-F]{3,8}\b)/g,(m,c,v,x)=>c?`<span class="tok-c">${c}</span>`:v?`<span class="tok-k">${v}</span>`:`<span class="tok-n">${x}</span>`);
+  } else {
+    h=h.replace(/(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?[\w-]+)|("[^"\n]*")/g,(m,c,t,s)=>c?`<span class="tok-c">${c}</span>`:t?`<span class="tok-k">${t}</span>`:`<span class="tok-s">${s}</span>`);
+  }
+  return h;
+}
+async function show(i){
+  current=FILES[i];
+  [...tabs.children].forEach((b,j)=>{ b.setAttribute("aria-selected",j===i); b.tabIndex=j===i?0:-1; });
+  dl.href=current.path; dl.setAttribute("download",current.path.split("/").pop());
+  if(!cache[current.path]){
+    view.innerHTML="<code>Loading…</code>";
+    try{ const r=await fetch(current.path,{cache:"no-cache"}); if(!r.ok) throw new Error(r.status); cache[current.path]=await r.text(); }
+    catch(e){ view.innerHTML=`<code>Could not load ${current.path} (${esc(String(e.message||e))}). Open the file from the repository instead.</code>`; info.textContent=current.note; return; }
+  }
+  const src=cache[current.path];
+  info.textContent=`${current.note} · ${src.split("\n").length} lines · ${kb(new Blob([src]).size)}`;
+  view.innerHTML="<code>"+highlight(src,current.path)+"</code>"; view.scrollTop=0;
+}
+FILES.forEach((f,i)=>{ const b=document.createElement("button"); b.type="button"; b.role="tab"; b.textContent=f.path;
+  b.addEventListener("click",()=>show(i));
+  b.addEventListener("keydown",e=>{ const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(d){ e.preventDefault(); const n=(i+d+FILES.length)%FILES.length; show(n); tabs.children[n].focus(); } });
+  tabs.appendChild(b); });
+document.getElementById("copyBtn").addEventListener("click",()=>{ if(current&&cache[current.path]) copy(cache[current.path],current.path.split("/").pop()); });
+show(0);
+
+/* TOC highlight */
+const links=[...document.querySelectorAll("nav.toc a")];
+const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id)); } }); },{rootMargin:"-20% 0px -70% 0px"});
+document.querySelectorAll("main section").forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
