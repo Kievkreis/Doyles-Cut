@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doyles Cut Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: Figma "Know your cut / Guide" top section.
+   Mobile 375 (<768): stacked, 16 gutter. Tablet 768 (768–1199): plate 400 + card 280, 32 gutter.
+   Desktop 1440 (>=1200): plate 866 + card 422, 64 gutter, max 1312. Single dark look (Doyles brand). */
+:root{
+  --bg:#17191c; --surface:#24282d; --surface-hover:#2c3137;
+  --line:#3a3e43; --line-strong:#645e55;
+  --fg:#f4f0e8; --muted:#b9b4ab; --gold:#c8a56c; --gold-hover:#dbbe8a; --gold-press:#b8955c; --ink:#121416;
+  --display:"Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body:"Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* ---------- Base = mobile (Doyles / M / 09) ---------- */
+.guide{padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.content{max-width:1312px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+
+.crumbs{display:flex;gap:8px;font-size:14px;line-height:20px;color:var(--muted);flex-wrap:wrap}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{color:var(--fg)}
+.crumbs [aria-current]{color:var(--fg)}
+
+.title{display:flex;flex-direction:column;gap:16px;padding:8px 0 16px}
+.title h1{font-family:var(--display);font-weight:600;font-size:40px;line-height:48px;letter-spacing:-0.01em;margin:0;text-wrap:balance}
+.title p{margin:0;font-size:16px;line-height:24px;color:var(--muted);max-width:68ch}
+
+.tabs{display:flex;gap:24px;align-items:flex-start;min-height:64px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:16px 0 14px;font:400 20px/32px var(--body);color:var(--muted);cursor:pointer;white-space:nowrap;transition:color .15s ease-out}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected="true"]{color:var(--gold);font-weight:600;line-height:28px;padding-bottom:16px;border-bottom-color:var(--gold)}
+.tab:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+.map{display:flex;flex-direction:column;gap:24px}
+.plate{min-width:0;display:flex;flex-direction:column;gap:16px}
+.plate svg{display:block;width:100%;height:auto;overflow:visible;-webkit-tap-highlight-color:transparent}
+.plate .hit{fill:#fff;fill-opacity:.01;cursor:pointer;outline:none}
+.plate .hit:focus-visible{stroke:var(--gold);stroke-width:2;stroke-dasharray:6 4;fill-opacity:.06}
+
+/* Cut selector chips (mobile + tablet only, as in Figma) */
+.cuts{display:flex;flex-wrap:wrap;gap:8px}
+.cutchip{appearance:none;height:44px;padding:0 16px;background:transparent;border:1px solid var(--line-strong);color:var(--fg);font:400 14px/20px var(--body);cursor:pointer;white-space:nowrap;transition:border-color .15s ease-out,color .15s ease-out}
+.cutchip:hover{border-color:var(--muted)}
+.cutchip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);font-weight:600}
+.cutchip:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+
+.selected{display:flex;flex-direction:column;gap:16px}
+.cut{display:flex;flex-direction:column;gap:2px}
+.cut .idx{font-weight:600;font-size:13px;line-height:20px;color:var(--gold);font-variant-numeric:tabular-nums}
+.cut .name{font-family:var(--display);font-weight:600;font-size:22px;line-height:28px;letter-spacing:-0.01em}
+.guidance{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.fact{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fact .k{font-size:14px;line-height:20px;color:var(--muted)}
+.fact .v{font-size:16px;line-height:24px}
+
+/* Product card / Large — compact (mobile + tablet) */
+.shop{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;transition:background-color .15s ease-out,border-color .15s ease-out}
+.card:hover{background:var(--surface-hover);border-color:var(--line-strong)}
+.photo{height:184px;padding:8px 56px 0;display:flex}
+.photo img{width:100%;height:100%;object-fit:contain;transition:opacity .15s ease-out}
+.card.oos .photo img{opacity:.4}
+.details{display:flex;flex-direction:column;gap:12px;padding:8px 16px 16px}
+.product{display:flex;flex-direction:column;gap:8px}
+.pname{font-weight:600;font-size:22px;line-height:28px;margin:0}
+.cue{display:flex;gap:8px;align-items:center;font-size:14px;line-height:20px;color:var(--muted)}
+.cue svg{flex:none}
+.pack{display:flex;flex-direction:column;gap:4px}
+.pack .label{font-size:16px;line-height:24px}
+.pack .note{font-size:14px;line-height:20px;color:var(--muted)}
+.pack.selector{gap:8px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chip{appearance:none;height:40px;padding:0 4px;background:transparent;border:1px solid var(--line-strong);color:var(--fg);font:400 14px/20px var(--body);cursor:pointer;transition:border-color .15s ease-out,background-color .15s ease-out}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:600}
+.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.buy{display:flex;flex-direction:column;gap:16px}
+.price{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;min-height:28px}
+.price .now{font-weight:700;font-size:20px;line-height:28px;font-variant-numeric:tabular-nums}
+.price .unit{font-size:14px;line-height:20px;color:var(--muted);font-variant-numeric:tabular-nums}
+.price .oos-label{font-weight:700;font-size:20px;line-height:28px;color:var(--muted)}
+.btn{appearance:none;height:52px;width:100%;border:0;padding:0 16px;background:var(--gold);color:var(--ink);font:600 16px/24px var(--body);cursor:pointer;transition:background-color .15s ease-out}
+@media (hover:hover){.card:hover .btn{background:var(--gold-hover)}}
+.btn:hover{background:var(--gold-hover)}
+.btn:active{background:var(--gold-press)}
+.btn.outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+@media (hover:hover){.card:hover .btn.outline{background:rgba(200,165,108,.1)}}
+.btn.done{background:var(--fg)}
+
+/* ---------- Tablet (Doyles / T / 09, 768) ---------- */
+@media (min-width:768px){
+  .guide{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+  .map{display:grid;grid-template-columns:minmax(0,400fr) minmax(0,280fr);gap:24px;align-items:start}
+}
+
+/* ---------- Desktop (Doyles / Know your cut, 1440) ---------- */
+@media (min-width:1200px){
+  .guide{padding-block:32px 72px;padding-left:max(64px,env(safe-area-inset-left,0px));padding-right:max(64px,env(safe-area-inset-right,0px))}
+  .title h1{font-weight:800;font-size:clamp(56px,5vw,72px);line-height:1.055;letter-spacing:-0.02em;font-variation-settings:"opsz" 96}
+  .title p{font-size:20px;line-height:32px}
+  .tabs{gap:48px}
+  .map{grid-template-columns:minmax(0,866fr) minmax(0,422px)}
+  .plate{gap:0}
+  .cuts{display:none}
+  .selected{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding-top:20px;min-height:84px}
+  .cut .name{font-size:28px;line-height:36px}
+  .guidance{gap:32px}
+  .fact{padding-top:4px}
+  .photo{height:256px;padding:40px 56px}
+  .details{gap:20px;padding:8px 24px 24px}
+  .pack{min-height:68px}
+}
+
+/* Review toolbar (not part of the design) */
+.review{max-width:1312px;margin:0 auto 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:12px;line-height:16px;color:var(--muted);border:1px dashed var(--line);padding:8px 12px}
+.review strong{color:var(--fg);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:11px}
+.review label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.review input{accent-color:var(--gold)}
+.fade{animation:fade .15s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="guide">
+  <div class="review" role="group" aria-label="Review controls">
+    <strong>Review controls</strong>
+    <span>Hover or click a cut to select it, like the Figma prototype. On phone and tablet you can also tap the cut buttons. Arrow keys switch animals.</span>
+    <label><input type="checkbox" id="oosToggle"> Show card as out of stock</label>
+  </div>
+
+  <div class="content">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="#beef">Home</a><span aria-hidden="true">/</span>
+      <a href="#beef">Know your cut</a><span aria-hidden="true">/</span>
+      <span aria-current="page" id="crumbAnimal">Beef</span>
+    </nav>
+
+    <header class="title">
+      <h1 id="title">A guide to beef cuts</h1>
+      <p id="subtitle"></p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Animal" id="tabs"></div>
+
+    <section class="map" id="map" role="tabpanel">
+      <div class="plate">
+        <svg id="plate" viewBox="0 0 866 556" role="group" aria-label="Cut chart"></svg>
+        <div class="cuts" id="cuts" role="group" aria-label="Choose a cut"></div>
+        <div class="selected" id="selected" aria-live="polite"></div>
+      </div>
+      <aside class="shop" aria-label="Shop this cut">
+        <article class="card" id="card"></article>
+      </aside>
+    </section>
+  </div>
+</div>
+
+<script>
+const ANIMALS = {
+  beef: { label:"Beef", title:"A guide to beef cuts",
+    sub:"A steak for the pan or a joint for a slow Sunday roast? Start with where the cut comes from",
+    chart:{x:14,y:24}, dim:{x:10,y:20}, img:"img/chart-beef.webp", start:"Fore rib",
+    cuts:[
+      {n:"Chuck",x:68,y:40,counter:"Neck and shoulder",kitchen:"Braise or stew",p:{name:"Beef chuck",cue:"Slow braise",type:"fixed",price:20,kg:40,img:"4ed1"},
+       d:"M 41 5 L 40 10 L 44 22 L 49 29 L 61 36 L 42 59 L 38 70 L 40 79 L 17 116 L 1 133 L 0 141 L 7 158 L 31 168 L 45 165 L 52 160 L 73 166 L 105 162 L 115 158 L 121 152 L 133 130 L 134 133 L 130 143 L 122 155 L 114 162 L 100 166 L 99 168 L 100 172 L 117 195 L 130 224 L 137 224 L 143 216 L 154 209 L 167 209 L 184 215 L 210 228 L 229 233 L 251 234 L 286 227 L 299 190 L 307 144 L 306 90 L 301 64 L 295 48 L 222 35 L 193 36 L 183 33 L 167 32 L 156 34 L 153 38 L 152 36 L 157 24 L 156 17 L 151 6 L 143 0 L 139 3 L 139 16 L 133 23 L 109 30 L 107 29 L 109 27 L 119 24 L 120 22 L 119 18 L 112 14 L 99 13 L 93 10 L 84 9 L 67 16 L 55 12 L 48 5 L 41 5 Z"},
+      {n:"Fore rib",x:359,y:89,counter:"Ribeye steak or rib roast",kitchen:"Pan-fry steaks or roast the joint",p:{name:"Ribeye steak",cue:"Pan-fry or grill",type:"fixed",price:20,kg:40,img:"13e7"},
+       d:"M 12 1 L 11 8 L 15 20 L 19 44 L 20 91 L 12 141 L 0 176 L 3 179 L 23 184 L 77 206 L 100 211 L 113 210 L 121 176 L 126 127 L 125 71 L 120 29 L 116 12 L 112 9 L 50 5 L 20 0 L 12 1 Z"},
+      {n:"Loin",x:476,y:87,counter:"Striploin and fillet steaks",kitchen:"Pan-fry or grill",p:{name:"Beef fillet",cue:"Pan-fry or grill",type:"fixed",price:20,kg:40,img:"f256"},
+       d:"M 122 1 L 116 0 L 65 8 L 3 12 L 2 17 L 11 66 L 13 112 L 10 162 L 0 210 L 1 214 L 8 215 L 50 210 L 70 205 L 130 184 L 139 157 L 144 134 L 147 85 L 145 63 L 139 37 L 134 23 L 122 1 Z"},
+      {n:"Rump",x:603,y:80,counter:"Rump steak",kitchen:"Grill or pan-fry",p:{name:"Rump steak",cue:"Pan-fry or grill",type:"fixed",price:20,kg:40,img:"13e7"},
+       d:"M 7 4 L 1 6 L 0 11 L 4 16 L 15 41 L 21 66 L 24 95 L 21 138 L 8 191 L 9 193 L 28 201 L 40 213 L 77 285 L 92 348 L 92 371 L 84 401 L 78 410 L 69 431 L 75 435 L 102 435 L 117 429 L 120 423 L 118 411 L 119 404 L 127 401 L 130 396 L 127 376 L 126 344 L 129 316 L 138 285 L 138 276 L 127 251 L 124 231 L 126 219 L 147 159 L 153 129 L 155 103 L 157 101 L 159 111 L 158 155 L 154 187 L 145 220 L 144 244 L 151 268 L 158 269 L 158 297 L 160 303 L 166 303 L 175 273 L 175 266 L 181 265 L 182 263 L 182 221 L 170 185 L 170 163 L 173 138 L 173 102 L 169 77 L 163 58 L 149 33 L 140 23 L 121 10 L 101 3 L 78 0 L 7 4 Z"},
+      {n:"Brisket",x:203,y:253,counter:"Lower chest",kitchen:"Pot roast or braise",p:{name:"Beef brisket",cue:"Slow braise",type:"fixed",price:8.5,kg:17,img:"dc11"},
+       d:"M 0 20 L 17 74 L 25 83 L 43 94 L 47 91 L 57 112 L 60 113 L 83 107 L 101 107 L 116 110 L 125 114 L 128 113 L 135 98 L 137 104 L 143 105 L 165 98 L 189 86 L 212 81 L 227 82 L 278 94 L 284 99 L 287 107 L 295 108 L 300 106 L 310 97 L 352 77 L 368 71 L 382 69 L 390 93 L 405 123 L 406 150 L 403 169 L 390 209 L 378 222 L 366 243 L 367 249 L 371 251 L 399 250 L 411 245 L 414 238 L 414 229 L 417 226 L 425 225 L 427 222 L 429 200 L 434 182 L 462 124 L 461 115 L 454 98 L 453 86 L 455 77 L 442 49 L 436 40 L 426 31 L 408 24 L 394 25 L 350 41 L 323 48 L 290 52 L 270 52 L 250 50 L 229 45 L 179 24 L 162 19 L 149 18 L 116 25 L 89 23 L 78 20 L 54 8 L 32 0 L 20 0 L 14 2 L 9 6 L 0 20 Z"},
+      {n:"Shin",x:225,y:347,counter:"Lower leg",kitchen:"Braise or stew",p:{name:"Beef shin",cue:"Slow braise",type:"fixed",price:20,kg:40,img:"d12f"},
+       d:"M 11 0 L 10 6 L 24 68 L 25 95 L 17 126 L 7 139 L 0 154 L 1 156 L 9 158 L 23 158 L 34 155 L 39 146 L 39 137 L 46 135 L 48 132 L 51 91 L 54 97 L 54 120 L 49 139 L 39 153 L 33 168 L 34 170 L 44 172 L 60 172 L 78 168 L 84 161 L 82 146 L 85 142 L 91 141 L 92 130 L 89 120 L 89 92 L 95 78 L 94 73 L 97 72 L 101 59 L 105 24 L 99 20 L 65 16 L 45 20 L 35 25 L 28 7 L 17 0 L 11 0 Z"}
+    ]},
+  pork: { label:"Pork", title:"A guide to pork cuts",
+    sub:"A chop for the grill or a joint for the oven? Start with where the cut comes from",
+    chart:{x:24,y:24}, dim:{x:20,y:20}, img:"img/chart-pork.webp", start:"Loin",
+    cuts:[
+      {n:"Shoulder",x:59,y:119,counter:"Rolled shoulder",kitchen:"Slow roast",p:{name:"Pork shoulder",cue:"Slow roast",type:"variable",price:6.85,kg:6.85,img:"ce2e"},
+       d:"M 263 0 L 252 2 L 197 22 L 156 44 L 155 51 L 144 39 L 128 29 L 100 20 L 88 18 L 81 19 L 80 23 L 88 41 L 92 66 L 100 83 L 108 91 L 107 93 L 99 86 L 88 64 L 83 36 L 57 25 L 49 25 L 48 29 L 54 42 L 59 64 L 64 74 L 75 88 L 84 93 L 69 112 L 60 131 L 48 145 L 40 151 L 21 159 L 20 168 L 14 160 L 8 158 L 2 160 L 0 164 L 0 173 L 6 192 L 7 203 L 12 212 L 18 214 L 41 213 L 41 219 L 44 222 L 65 228 L 81 230 L 114 241 L 146 242 L 163 237 L 166 239 L 172 254 L 177 278 L 177 311 L 173 327 L 162 350 L 139 381 L 140 386 L 143 387 L 173 386 L 180 383 L 188 369 L 191 372 L 197 372 L 203 360 L 209 335 L 232 293 L 241 269 L 282 220 L 295 197 L 305 170 L 312 134 L 312 104 L 310 89 L 302 60 L 292 37 L 274 10 L 263 0 Z"},
+      {n:"Loin",x:330,y:93,counter:"Loin chop or loin joint",kitchen:"Grill chops or roast the joint",p:{name:"Pork loin",cue:"Grill or roast",type:"variable",price:6.85,kg:6.85,img:"5d18"},
+       d:"M 343 29 L 310 17 L 265 6 L 238 2 L 201 0 L 164 1 L 106 6 L 24 18 L 6 22 L 0 26 L 1 30 L 21 56 L 31 76 L 38 96 L 44 129 L 44 163 L 41 183 L 45 186 L 71 178 L 111 173 L 181 177 L 206 176 L 226 173 L 263 161 L 270 125 L 277 106 L 288 86 L 301 68 L 316 53 L 343 35 L 343 29 Z"},
+      {n:"Belly",x:314,y:258,counter:"Rolled belly or spare ribs",kitchen:"Roast or braise",p:{name:"Pork belly",cue:"Slow roast",type:"variable",price:6.85,kg:6.85,img:"9a9f"},
+       d:"M 335 127 L 334 123 L 308 93 L 292 65 L 282 31 L 280 3 L 276 0 L 249 10 L 226 14 L 183 15 L 152 12 L 120 12 L 93 15 L 64 23 L 55 27 L 48 48 L 34 77 L 0 119 L 1 123 L 64 145 L 104 154 L 146 159 L 198 159 L 247 153 L 303 139 L 334 129 L 335 127 Z"},
+      {n:"Leg",x:597,y:127,counter:"Leg joint",kitchen:"Roast",p:{name:"Pork leg",cue:"Roast",type:"variable",price:6.85,kg:6.85,img:"e757"},
+       d:"M 83 0 L 71 6 L 50 22 L 34 39 L 21 58 L 10 82 L 3 104 L 0 125 L 1 154 L 6 177 L 22 213 L 32 228 L 63 262 L 100 291 L 115 309 L 120 323 L 121 345 L 117 359 L 106 378 L 107 382 L 111 384 L 135 383 L 146 380 L 152 364 L 161 364 L 164 357 L 162 315 L 165 298 L 170 286 L 170 274 L 161 260 L 160 245 L 181 210 L 191 185 L 195 165 L 195 134 L 191 113 L 180 85 L 167 64 L 182 56 L 189 48 L 194 38 L 195 25 L 191 14 L 182 5 L 174 2 L 160 2 L 154 4 L 144 15 L 143 26 L 146 33 L 150 37 L 156 39 L 163 38 L 163 32 L 156 25 L 157 21 L 163 16 L 170 16 L 177 22 L 178 33 L 171 42 L 162 46 L 153 46 L 139 32 L 110 11 L 90 1 L 83 0 Z"}
+    ]},
+  lamb: { label:"Lamb", title:"A guide to lamb cuts",
+    sub:"Cutlets for the grill or a leg for Sunday? Start with where the cut comes from",
+    chart:{x:24,y:24}, dim:{x:20,y:20}, img:"img/chart-lamb.webp", start:"Rack",
+    cuts:[
+      {n:"Shoulder",x:101,y:37,counter:"Shoulder joint",kitchen:"Slow roast or braise",p:{name:"Lamb shoulder",cue:"Slow roast",type:"fixed",price:13.5,kg:27,img:"ea30"},
+       d:"M 69 6 L 52 19 L 47 31 L 3 77 L 0 84 L 0 93 L 2 97 L 7 98 L 7 107 L 10 111 L 19 114 L 28 113 L 41 107 L 65 107 L 89 114 L 98 112 L 107 107 L 117 94 L 118 96 L 115 102 L 108 110 L 97 116 L 86 117 L 82 120 L 83 132 L 88 142 L 88 163 L 94 178 L 94 195 L 103 212 L 105 229 L 110 239 L 116 245 L 122 260 L 127 265 L 137 270 L 141 278 L 154 289 L 159 326 L 165 326 L 173 322 L 175 319 L 173 295 L 165 278 L 166 276 L 175 291 L 179 316 L 182 317 L 196 313 L 225 314 L 227 294 L 234 268 L 243 252 L 264 226 L 272 209 L 275 196 L 275 170 L 273 158 L 267 138 L 257 117 L 245 98 L 231 95 L 203 95 L 179 77 L 174 65 L 164 53 L 144 52 L 162 50 L 176 45 L 193 30 L 193 23 L 168 15 L 156 15 L 140 19 L 139 12 L 134 8 L 112 1 L 93 0 L 69 6 Z"},
+      {n:"Rack",x:351,y:132,counter:"Rack of lamb or cutlets",kitchen:"Roast the rack or grill cutlets",p:{name:"Lamb cutlets",cue:"Pan-fry or grill",type:"fixed",price:13.5,kg:27,img:"7031"},
+       d:"M 1 2 L 0 6 L 11 22 L 20 41 L 28 73 L 28 103 L 24 120 L 18 131 L 19 135 L 45 140 L 70 142 L 112 142 L 136 140 L 140 138 L 148 99 L 149 48 L 145 22 L 138 3 L 84 5 L 41 0 L 6 0 L 1 2 Z"},
+      {n:"Loin",x:494,y:120,counter:"Loin chop",kitchen:"Pan-fry or grill",p:{name:"Lamb loin chops",cue:"Pan-fry or grill",type:"fixed",price:13.5,kg:27,img:"9d98"},
+       d:"M 119 3 L 103 0 L 66 1 L 1 13 L 0 18 L 6 35 L 10 62 L 10 99 L 6 129 L 2 144 L 3 150 L 8 151 L 91 143 L 95 129 L 117 81 L 122 63 L 125 28 L 123 14 L 119 3 Z"},
+      {n:"Leg",x:588,y:123,counter:"Leg joint or leg steak",kitchen:"Roast the joint or grill steaks",p:{name:"Leg of lamb",cue:"Roast",type:"fixed",price:13.5,kg:27,img:"67f8"},
+       d:"M 35 0 L 31 3 L 35 29 L 32 59 L 23 89 L 2 133 L 0 141 L 1 161 L 7 175 L 16 188 L 47 219 L 63 241 L 80 258 L 88 274 L 96 302 L 98 350 L 91 374 L 83 391 L 84 398 L 91 400 L 116 399 L 125 394 L 129 384 L 129 370 L 136 365 L 138 359 L 138 352 L 133 334 L 131 307 L 132 274 L 136 249 L 132 240 L 119 226 L 112 213 L 112 196 L 110 187 L 118 174 L 119 161 L 128 146 L 128 127 L 132 117 L 138 127 L 148 127 L 154 115 L 154 97 L 144 72 L 136 59 L 122 43 L 110 35 L 100 25 L 88 17 L 75 13 L 64 7 L 35 0 Z"},
+      {n:"Breast",x:332,y:268,counter:"Breast of lamb",kitchen:"Slow roast or braise",p:{name:"Lamb breast",cue:"Slow roast",type:"fixed",price:13.5,kg:27,img:"882b"},
+       d:"M 268 43 L 256 24 L 253 14 L 253 3 L 249 0 L 218 1 L 132 10 L 74 9 L 34 3 L 27 8 L 12 28 L 3 49 L 0 69 L 1 71 L 19 75 L 42 84 L 68 90 L 115 95 L 141 94 L 168 90 L 199 80 L 245 55 L 267 49 L 268 43 Z"},
+      {n:"Shank",x:225,y:381,counter:"Lower leg",kitchen:"Braise",p:{name:"Lamb shanks",cue:"Slow braise",type:"fixed",price:13.5,kg:27,img:"e147"},
+       d:"M 30 1 L 27 11 L 27 32 L 30 46 L 28 69 L 24 83 L 4 116 L 0 127 L 7 131 L 27 131 L 38 127 L 43 112 L 50 108 L 53 101 L 54 65 L 61 45 L 67 59 L 68 87 L 66 99 L 50 137 L 52 140 L 60 142 L 75 142 L 89 139 L 94 127 L 93 116 L 98 113 L 101 108 L 97 63 L 98 53 L 105 37 L 104 31 L 97 29 L 46 29 L 40 31 L 38 29 L 38 23 L 41 16 L 38 11 L 37 3 L 33 0 L 30 1 Z"}
+    ]},
+  poultry: { label:"Poultry", title:"A guide to poultry cuts",
+    sub:"Fillets for the pan or legs for the oven? Start with where the cut comes from",
+    chart:{x:24,y:24}, dim:{x:20,y:20}, img:"img/chart-chicken.webp", start:"Breast",
+    cuts:[
+      {n:"Breast",x:209,y:169,counter:"Breast fillet",kitchen:"Pan-fry or roast",p:{name:"Chicken fillets",cue:"Pan-fry or roast",type:"selector",kg:13.4,img:"a046"},
+       d:"M 155 0 L 148 1 L 141 5 L 107 33 L 89 42 L 74 45 L 57 45 L 43 42 L 31 36 L 17 42 L 8 52 L 1 70 L 0 97 L 3 112 L 9 128 L 21 149 L 36 167 L 54 182 L 70 192 L 99 205 L 110 217 L 118 231 L 133 244 L 134 253 L 141 261 L 132 281 L 115 310 L 106 313 L 69 315 L 61 317 L 55 321 L 54 325 L 58 328 L 91 327 L 92 328 L 86 331 L 80 338 L 81 343 L 84 344 L 121 333 L 136 325 L 152 328 L 168 327 L 169 323 L 165 318 L 144 310 L 145 303 L 163 265 L 175 258 L 181 250 L 189 248 L 189 242 L 181 237 L 192 206 L 212 171 L 236 143 L 235 139 L 210 137 L 188 128 L 178 121 L 157 97 L 148 76 L 145 61 L 145 49 L 151 29 L 157 20 L 167 11 L 168 7 L 166 4 L 155 0 Z"},
+      {n:"Wing",x:357,y:173,counter:"Bone-in wing",kitchen:"Roast or barbecue",p:{name:"Chicken wings",cue:"Grill or roast",type:"selector",kg:13.4,img:"97d6"},
+       d:"M 191 22 L 188 19 L 177 15 L 146 9 L 145 3 L 127 0 L 91 0 L 57 6 L 28 4 L 23 6 L 12 16 L 5 28 L 0 44 L 1 64 L 12 92 L 31 115 L 50 126 L 63 130 L 77 132 L 99 130 L 115 125 L 132 116 L 151 101 L 161 89 L 174 83 L 182 76 L 186 68 L 185 63 L 197 56 L 202 48 L 201 39 L 189 32 L 192 29 L 191 22 Z"},
+      {n:"Thigh",x:418,y:249,counter:"Bone-in or boneless thigh",kitchen:"Roast or braise",p:{name:"Chicken thighs",cue:"Pan-fry or roast",type:"selector",kg:13.4,img:"d60c"},
+       d:"M 226 39 L 221 30 L 209 18 L 189 6 L 167 0 L 144 0 L 130 3 L 102 15 L 87 30 L 65 46 L 51 53 L 37 57 L 12 83 L 0 103 L 5 106 L 30 95 L 57 90 L 76 90 L 97 94 L 119 105 L 133 118 L 140 132 L 141 139 L 139 150 L 143 153 L 148 151 L 154 145 L 159 136 L 168 132 L 176 124 L 181 113 L 189 109 L 196 102 L 199 95 L 207 90 L 213 83 L 217 74 L 217 62 L 223 57 L 226 50 L 226 39 Z"},
+      {n:"Drumstick",x:392,y:342,counter:"Lower part of the leg",kitchen:"Roast or barbecue",p:{name:"Chicken drumsticks",cue:"Grill or roast",type:"selector",kg:13.4,img:"c709"},
+       d:"M 139 11 L 108 1 L 83 0 L 64 3 L 42 10 L 23 20 L 16 26 L 2 60 L 3 66 L 20 76 L 34 89 L 52 95 L 57 103 L 64 108 L 64 115 L 57 146 L 53 152 L 41 156 L 23 157 L 4 161 L 0 166 L 1 170 L 36 169 L 37 170 L 28 179 L 29 184 L 32 185 L 53 178 L 67 171 L 76 163 L 83 163 L 91 166 L 106 165 L 107 161 L 103 156 L 87 151 L 81 147 L 87 108 L 99 99 L 105 88 L 121 86 L 147 76 L 158 66 L 164 51 L 164 43 L 159 30 L 149 18 L 139 11 Z"}
+    ]}
+};
+const ORDER=["beef","pork","lamb","poultry"];
+const PACKS=[{l:"500 g",kg:.5},{l:"1 kg",kg:1},{l:"2 kg",kg:2}];
+const NS="http://www.w3.org/2000/svg";
+const eur=v=>"€"+v.toFixed(2);
+const state={animal:"beef",cut:null,pack:0,oos:false};
+
+const tabsEl=document.getElementById("tabs"), plate=document.getElementById("plate"),
+      selEl=document.getElementById("selected"), card=document.getElementById("card");
+
+ORDER.forEach(k=>{
+  const b=document.createElement("button");
+  b.className="tab"; b.type="button"; b.role="tab"; b.id="tab-"+k; b.textContent=ANIMALS[k].label;
+  b.setAttribute("aria-controls","map");
+  b.addEventListener("click",()=>{ location.hash=k; });
+  b.addEventListener("keydown",e=>{
+    const i=ORDER.indexOf(k), d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;
+    if(d){ e.preventDefault(); const n=ORDER[(i+d+ORDER.length)%ORDER.length]; location.hash=n; document.getElementById("tab-"+n).focus(); }
+  });
+  tabsEl.appendChild(b);
+});
+
+function el(tag,attrs){ const n=document.createElementNS(NS,tag); for(const a in attrs) n.setAttribute(a,attrs[a]); return n; }
+
+function renderAnimal(){
+  const A=ANIMALS[state.animal];
+  ORDER.forEach(k=>{ const t=document.getElementById("tab-"+k); t.setAttribute("aria-selected",k===state.animal); t.tabIndex=k===state.animal?0:-1; });
+  document.getElementById("title").textContent=A.title;
+  document.getElementById("subtitle").textContent=A.sub;
+  document.getElementById("crumbAnimal").textContent=A.label;
+  document.getElementById("map").setAttribute("aria-labelledby","tab-"+state.animal);
+
+  plate.innerHTML="";
+  const defs=el("defs",{});
+  const mask=el("mask",{id:"cutMask",maskUnits:"userSpaceOnUse",x:0,y:0,width:866,height:556});
+  mask.appendChild(el("rect",{x:0,y:0,width:866,height:556,fill:"#fff"}));
+  const hole=el("path",{id:"hole",fill:"#000"}); mask.appendChild(hole);
+  defs.appendChild(mask); plate.appendChild(defs);
+  plate.appendChild(el("image",{href:A.img,x:A.chart.x,y:A.chart.y,width:819,height:510.267,preserveAspectRatio:"none"}));
+  plate.appendChild(el("rect",{class:"dim",x:A.dim.x,y:A.dim.y,width:827,height:518.267,fill:"#17191c","fill-opacity":.6,mask:"url(#cutMask)"}));
+  A.cuts.forEach((c,i)=>{
+    const p=el("path",{class:"hit",d:c.d,transform:`translate(${c.x} ${c.y})`,tabindex:0,role:"button","aria-label":c.n});
+    p.addEventListener("mouseenter",()=>selectCut(c.n));
+    p.addEventListener("click",()=>selectCut(c.n));
+    p.addEventListener("focus",()=>selectCut(c.n));
+    p.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();selectCut(c.n);} });
+    plate.appendChild(p);
+  });
+  const cutsEl=document.getElementById("cuts"); cutsEl.innerHTML="";
+  A.cuts.forEach(c=>{ const b=document.createElement("button"); b.type="button"; b.className="cutchip"; b.textContent=c.n; b.dataset.cut=c.n;
+    b.addEventListener("click",()=>selectCut(c.n)); cutsEl.appendChild(b); });
+  state.cut=null; selectCut(A.start,true);
+}
+
+function selectCut(name,initial){
+  if(state.cut===name && !initial) return;
+  state.cut=name; state.pack=0;
+  const A=ANIMALS[state.animal], i=A.cuts.findIndex(c=>c.n===name), c=A.cuts[i];
+  document.getElementById("hole").setAttribute("d",c.d);
+  document.getElementById("hole").setAttribute("transform",`translate(${c.x} ${c.y})`);
+  plate.querySelectorAll(".hit").forEach(h=>h.setAttribute("aria-pressed",h.getAttribute("aria-label")===name));
+  document.querySelectorAll(".cutchip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cut===name));
+  const pad=n=>String(n).padStart(2,"0");
+  selEl.innerHTML=`<div class="cut"><span class="idx">${pad(i+1)} / ${pad(A.cuts.length)}</span><span class="name">${c.n}</span></div>
+    <div class="guidance"><div class="fact"><span class="k">At the counter</span><span class="v">${c.counter}</span></div>
+    <div class="fact"><span class="k">In the kitchen</span><span class="v">${c.kitchen}</span></div></div>`;
+  replay(selEl);
+  renderCard();
+}
+
+function replay(n){ n.classList.remove("fade"); void n.offsetWidth; n.classList.add("fade"); }
+
+const CUE=`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10.5h10c0 2.6-2.2 4.5-5 4.5s-5-1.9-5-4.5Z" stroke="#c8a56c" stroke-width="1.75" stroke-linejoin="round"/><path d="M13.5 12.5h3.5M6.5 5v3M9.5 5v3" stroke="#c8a56c" stroke-width="1.75" stroke-linecap="round"/></svg>`;
+
+function renderCard(){
+  const A=ANIMALS[state.animal], c=A.cuts.find(x=>x.n===state.cut), p=c.p;
+  let pack="", price="";
+  if(p.type==="fixed"){
+    pack=`<div class="pack"><span class="label">500 g pack</span><span class="note">Fixed pack weight</span></div>`;
+    price=`<span class="now">${eur(p.price)}</span><span class="unit">${eur(p.kg)} / kg</span>`;
+  } else if(p.type==="variable"){
+    pack=`<div class="pack"><span class="label">Approx. 1 kg</span><span class="note">Weight may vary</span></div>`;
+    price=`<span class="now">Est. ${eur(p.price)}</span><span class="unit">${eur(p.kg)} / kg</span>`;
+  } else {
+    pack=`<div class="pack selector"><span class="note">Choose pack size</span><div class="chips" role="group" aria-label="Pack size">${
+      PACKS.map((s,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${i===state.pack}">${s.l}</button>`).join("")}</div></div>`;
+    price=`<span class="now">${eur(p.kg*PACKS[state.pack].kg)}</span><span class="unit">${eur(p.kg)} / kg</span>`;
+  }
+  if(state.oos){
+    if(p.type==="selector") pack=`<div class="pack"><span class="label">500 g pack</span><span class="note">Fixed pack weight</span></div>`;
+    price=`<span class="oos-label">Out of stock</span>`;
+  }
+  card.className="card"+(state.oos?" oos":"");
+  card.innerHTML=`<div class="photo"><img src="img/${p.img}.webp" alt="${p.name}" width="307" height="176"></div>
+    <div class="details">
+      <div class="product"><h2 class="pname">${p.name}</h2><span class="cue">${CUE}${p.cue}</span></div>
+      ${pack}
+      <div class="buy"><div class="price">${price}</div>
+        <button type="button" class="btn${state.oos?" outline":""}" id="buyBtn">${state.oos?"Subscribe for updates":"Add to Basket"}</button></div>
+    </div>`;
+  replay(card);
+  card.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{ state.pack=+b.dataset.i; renderCard(); card.querySelector(`.chip[data-i="${state.pack}"]`).focus(); }));
+  const btn=document.getElementById("buyBtn");
+  btn.addEventListener("click",()=>{
+    const orig=btn.textContent; btn.textContent=state.oos?"We’ll email you":"Added to basket"; btn.classList.add("done"); btn.disabled=true;
+    setTimeout(()=>{ btn.textContent=orig; btn.classList.remove("done"); btn.disabled=false; },1400);
+  });
+}
+
+document.getElementById("oosToggle").addEventListener("change",e=>{ state.oos=e.target.checked; renderCard(); });
+
+function fromHash(){ let h=location.hash.slice(1); if(h==="chicken") h="poultry"; state.animal=ANIMALS[h]?h:"beef"; renderAnimal(); }
+window.addEventListener("hashchange",fromHash);
+fromHash();
+</script>
+
+</body>
+</html>
